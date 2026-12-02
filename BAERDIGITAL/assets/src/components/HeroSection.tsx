@@ -1,17 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 
-const reel = '/baer-launch-reel.mp4';
+const reel = '/baer-studio-showreel.mp4';
 // The edit is 24 fps. Each stop is the first frame of the following shot.
 const credits = [
-  { stop: 40, project: 'Paddock Blade', work: 'Aerial cinematography' },
-  { stop: 75, project: 'Bremoir Watches', work: 'Product campaign' },
-  { stop: 112, project: 'J.P. Morgan', work: 'Corporate interviews' },
-  { stop: 145, project: 'Paddock Blade', work: 'Field production' },
-  { stop: 181, project: 'Philadelphia Youth Network', work: 'Interview production' },
-  { stop: 222, project: 'Character Foundry', work: 'AI character promo' },
-  { stop: 245, project: 'Once Upon an AI in Mexico', work: 'AI short film' },
-  { stop: Infinity, project: 'Paddock Blade', work: 'Aerial cinematography' },
+  { stop: 86, project: 'Paddock Blade', work: 'Aerial cinematography' },
+  { stop: 172, project: 'Character Foundry', work: 'AI character animation' },
+  { stop: 240, project: 'RenovAgent', work: 'Custom software' },
+  { stop: Infinity, project: 'Paddock Blade', work: 'U.S. & Canada launch campaign' },
 ];
 
 export default function HeroSection() {
@@ -52,7 +48,7 @@ export default function HeroSection() {
       <div className="cinema-reel">
         <video
           ref={video}
-          poster="/baer-launch-reel.jpg"
+          poster="/baer-studio-showreel.jpg"
           muted
           loop
           playsInline

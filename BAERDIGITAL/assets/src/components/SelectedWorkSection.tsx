@@ -31,7 +31,7 @@ const projects = [
     description: 'A sports apparel brand with original shirt designs and a storefront built around fan rivalries.',
     scope: ['Built the brand website and online storefront.', 'Designed original apparel graphics.'],
     website: 'https://onrecord.davebaereastridge.workers.dev/',
-    sitePreview: true,
+    sitePreview: 'Storefront preview',
   },
   {
     name: 'Character Foundry',
@@ -41,6 +41,8 @@ const projects = [
     scope: ['Built the web app and product landing page.', 'Produced the demo video.'],
     website: 'https://characterfoundry.pages.dev/',
     preview: 'https://www.youtube-nocookie.com/embed/BzZD3ZtrBtg',
+    sitePreview: 'Original Character Foundry demo',
+    sitePreviewAnchor: '#features',
   },
 ];
 
@@ -58,7 +60,11 @@ function AppProject({ project }: { project: (typeof projects)[number] }) {
             <iframe className="selected-project-player" src={project.preview} title={`${project.name} demo on YouTube`} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
           )}
           {project.sitePreview && (
-            <iframe className="selected-project-site" src={project.website} title={`${project.name} website preview`} sandbox="allow-scripts allow-same-origin" referrerPolicy="strict-origin-when-cross-origin" />
+            <section className="project-site-preview">
+              <h3>{project.sitePreview}</h3>
+              <a href={project.website} target="_blank" rel="noopener noreferrer">Open in a new tab</a>
+              <iframe className="selected-project-site" src={`${project.website}${project.sitePreviewAnchor ?? ''}`} title={project.sitePreview} loading="lazy" sandbox="allow-scripts allow-same-origin" referrerPolicy="strict-origin-when-cross-origin" />
+            </section>
           )}
         </DialogContent>
       </Dialog>

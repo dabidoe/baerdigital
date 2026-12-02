@@ -1,21 +1,21 @@
 const services = [
   {
     id: 'website-content-launch',
-    title: 'Advertising Campaigns',
+    title: 'Launch Campaigns',
     image: '/bremoir-lexington-case.jpg',
-    description: 'Launching a product? We develop the campaign concept, make the ads, and build the landing page they lead to. Get a lead spot and shorter edits for paid social, YouTube, and your site.',
+    description: 'Campaign concepts, product demos, paid social creative, and the landing pages that connect them.',
   },
   {
     id: 'website-app-development',
-    title: 'Web Design & Development',
+    title: 'Websites & Custom Software',
     image: '/mythos-project.jpg',
-    description: 'We design websites and build custom apps, including AI agents that work with your data and tools. We also build the backend that handles model requests, accounts, and usage limits.',
+    description: 'Marketing sites, storefronts, and custom AI apps, from the interface to the backend and model integrations.',
   },
   {
     id: 'video-content-production',
-    title: 'Video Production',
+    title: 'Video & AI Production',
     image: '/paddock-blade-case.jpg',
-    description: 'Show customers how your product works, or let them hear from someone who uses it. We handle planning, shooting, and editing for product demos, customer stories, and interview series.',
+    description: 'Drone cinematography, on-location production, and generative video for product films, campaigns, and interactive work.',
   },
 ];
 
