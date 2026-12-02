@@ -9,12 +9,13 @@ interface VideoPopupProps {
   title: string;
   caption: string;
   poster?: string;
+  preview?: string;
   scope: string[];
   website?: string;
   youtube?: string;
 }
 
-export default function VideoPopup({ vimeoId, title, caption, poster, scope, website, youtube }: VideoPopupProps) {
+export default function VideoPopup({ vimeoId, title, caption, poster, preview, scope, website, youtube }: VideoPopupProps) {
   const [isOpen, setIsOpen] = useState(false);
   const baseUrl = `https://player.vimeo.com/video/${vimeoId}?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479`;
   const posterUrl = poster ?? `https://vumbnail.com/${vimeoId}.jpg`;
@@ -22,7 +23,7 @@ export default function VideoPopup({ vimeoId, title, caption, poster, scope, web
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <article className="selected-project">
-        <ProjectThumbnail image={posterUrl} name={title} caption={caption} action="Watch video" className={poster ? 'video-custom-poster' : ''} />
+        <ProjectThumbnail image={posterUrl} name={title} caption={caption} preview={preview} action="Watch video" className={poster ? 'video-custom-poster' : ''} />
       </article>
 
       <DialogContent className="cinema-film-dialog selected-project-dialog">

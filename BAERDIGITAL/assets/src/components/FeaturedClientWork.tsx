@@ -27,16 +27,17 @@ const cases = [
     film: { title: 'Paddock Blade product demo', src: 'https://www.youtube-nocookie.com/embed/pD4u4mPgwjk' },
     interview: { title: 'Paddock Blade interview excerpt', src: 'https://player.vimeo.com/video/883016515' },
     poster: '/paddock-blade-case.jpg',
+    preview: '/previews/paddock-blade.mp4',
   },
 ];
 
 export default function FeaturedClientWork() {
   return (
     <>
-      {cases.map(({ id, name, caption, description, scope, film, interview, poster, website, instagram, youtube, results }) => (
+      {cases.map(({ id, name, caption, description, scope, film, interview, poster, website, instagram, youtube, results, preview }) => (
         <article className="selected-project" id={id} key={id}>
           <Dialog>
-            <ProjectThumbnail image={poster} name={name} caption={caption} />
+            <ProjectThumbnail image={poster} name={name} caption={caption} preview={preview} />
             <DialogContent className="cinema-film-dialog selected-project-dialog">
               <DialogTitle>{name}</DialogTitle>
               <p className="case-category">{caption}</p>

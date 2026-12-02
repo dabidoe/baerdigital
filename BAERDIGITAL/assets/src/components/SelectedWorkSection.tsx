@@ -77,7 +77,7 @@ export default function SelectedWorkSection() {
           <FeaturedClientWork />
           <VideoPopup vimeoId="707886560" title="Larry King Now" caption="Dominican Sisters Family Health Profile" poster="/larry-king-now.png" scope={['Produced the Dominican Sisters Family Health profile.']} youtube="https://www.youtube.com/@LarryKing" />
           <AppProject project={onRecord} />
-          <VideoPopup vimeoId="1161859590" title={clientWorkDetails.jpMorgan.name} caption="Executive Leadership Series" scope={clientWorkDetails.jpMorgan.scope} website={clientWorkDetails.jpMorgan.website} />
+          <VideoPopup vimeoId="1161859590" title={clientWorkDetails.jpMorgan.name} caption="Executive Leadership Series" preview="/previews/jp-morgan.mp4" scope={clientWorkDetails.jpMorgan.scope} website={clientWorkDetails.jpMorgan.website} />
         </div>
         <section className="work-group" aria-labelledby="software-work">
           <h2 id="software-work" className="section-heading">Software &amp; interactive</h2>
