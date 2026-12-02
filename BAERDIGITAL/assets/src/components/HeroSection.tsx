@@ -67,8 +67,8 @@ export default function HeroSection() {
         />
       </div>
       <div className="cinema-hero-inner">
-        <h1 id="studio-headline">Make your launch <em>hard to miss.</em></h1>
-        <p className="cinema-hero-description">Websites, video, and launch campaigns.</p>
+        <h1 id="studio-headline">Websites, video, and <em>launch campaigns.</em></h1>
+        <p className="cinema-hero-description">Make your launch hard to miss.</p>
       </div>
       <div className="cinema-reel-credit" aria-hidden="true">
         <strong>{credit.project}</strong>
