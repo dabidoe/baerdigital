@@ -73,16 +73,21 @@ export default function SelectedWorkSection() {
   return (
     <section id="portfolio" className="selected-work">
       <div className="cinema-section-inner">
-        <h2 className="section-heading">Work</h2>
-        <div className="selected-work-grid project-grid">
-          <AppProject project={renovAgent} />
-          <AppProject project={mythos} />
+        <h2 className="section-heading">Selected work</h2>
+        <div className="work-group selected-work-grid project-grid">
           <FeaturedClientWork />
           <VideoPopup vimeoId="707886560" title="Larry King Now" caption="Dominican Sisters Family Health Profile" poster="/larry-king-now.png" scope={['Produced the Dominican Sisters Family Health profile.']} youtube="https://www.youtube.com/@LarryKing" />
           <AppProject project={onRecord} />
-          <AppProject project={characterFoundry} />
           <VideoPopup vimeoId="1161859590" title={clientWorkDetails.jpMorgan.name} caption="Executive Leadership Series" scope={clientWorkDetails.jpMorgan.scope} website={clientWorkDetails.jpMorgan.website} />
         </div>
+        <section className="work-group" aria-labelledby="software-work">
+          <h2 id="software-work" className="section-heading">Software &amp; interactive</h2>
+          <div className="selected-work-grid project-grid">
+            <AppProject project={renovAgent} />
+            <AppProject project={mythos} />
+            <AppProject project={characterFoundry} />
+          </div>
+        </section>
       </div>
     </section>
   );

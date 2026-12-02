@@ -21,4 +21,4 @@ routes = [
 
 [site]
 bucket = "./dist"
-include = ["*.html", "*.css", "*.js", "*.png", "*.jpg", "*.jpeg", "*.svg", "*.ico"]
+include = ["*.html", "*.css", "*.js", "*.png", "*.jpg", "*.jpeg", "*.svg", "*.ico", "*.mp4"]
