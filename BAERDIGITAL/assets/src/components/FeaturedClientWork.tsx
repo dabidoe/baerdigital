@@ -16,9 +16,14 @@ const cases = [
   {
     id: 'paddock-blade',
     ...clientWorkDetails.paddock,
-    caption: 'U.S. Launch for an Agricultural Product',
-    description: 'We helped introduce Paddock Blade to U.S. horse owners and farm operators. The tow-behind cleaner picks up manure in the field, replacing a job typically done by hand.',
-    retailer: { name: 'Rural King', url: 'https://www.ruralking.com/paddock-blade-american-made-horse-paddock-cleaner-barn-red-pbred3rtl' },
+    caption: 'Agricultural Product Launch · U.S. & Canada',
+    description: 'We supported Paddock Blade’s U.S. and Canadian launch. The tow-behind cleaner helps horse owners and farm operators pick up manure in the field instead of raking by hand.',
+    results: {
+      sales: '200% sales increase',
+      context: 'Reported following the U.S. and Canadian rollout.',
+      retail: 'The rollout expanded retail reach to Walmart and Tractor Supply.',
+      listing: 'https://www.ruralking.com/paddock-blade-american-made-horse-paddock-cleaner-barn-red-pbred3rtl',
+    },
     film: { title: 'Paddock Blade product demo', src: 'https://www.youtube-nocookie.com/embed/pD4u4mPgwjk' },
     interview: { title: 'Paddock Blade interview excerpt', src: 'https://player.vimeo.com/video/883016515' },
     poster: '/paddock-blade-case.jpg',
@@ -28,7 +33,7 @@ const cases = [
 export default function FeaturedClientWork() {
   return (
     <>
-      {cases.map(({ id, name, caption, description, scope, film, interview, poster, website, instagram, youtube, retailer }) => (
+      {cases.map(({ id, name, caption, description, scope, film, interview, poster, website, instagram, youtube, results }) => (
         <article className="selected-project" id={id} key={id}>
           <Dialog>
             <ProjectThumbnail image={poster} name={name} caption={caption} />
@@ -37,10 +42,11 @@ export default function FeaturedClientWork() {
               <p className="case-category">{caption}</p>
               <DialogDescription>{description}</DialogDescription>
               <ProjectScope items={scope} />
-              {retailer && (
-                <div className="case-retail">
-                  <h3>U.S. retail</h3>
-                  <p>Paddock Blade is listed by <a href={retailer.url} target="_blank" rel="noopener noreferrer">{retailer.name}</a>.</p>
+              {results && (
+                <div className="case-results">
+                  <h3>Launch results</h3>
+                  <p><strong>{results.sales}</strong> {results.context}</p>
+                  <p>{results.retail} Paddock Blade is also listed by <a href={results.listing} target="_blank" rel="noopener noreferrer">Rural King</a>.</p>
                 </div>
               )}
               <ProjectLinks name={name} website={website} instagram={instagram} youtube={youtube} />
