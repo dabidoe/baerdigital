@@ -1,7 +1,7 @@
 const links = [
   ['Work', '#portfolio'],
   ['Services', '#services'],
-  ['Contact', '#contact'],
+  ['Work with us', '#contact'],
 ];
 
 export default function Navigation() {

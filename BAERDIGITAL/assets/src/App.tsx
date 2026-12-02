@@ -1,3 +1,4 @@
+import { Youtube } from 'lucide-react';
 import Navigation from './components/Navigation';
 import HeroSection from './components/HeroSection';
 import ServicesSection from './components/ServicesSection';
@@ -20,6 +21,9 @@ export default function App() {
         <ClientLogos />
         <div className="site-footer">
           <img className="cinema-wordmark" src="/baer-digital-logo.png" alt="Baer Digital Studios" width="700" height="233" />
+          <a className="site-footer-social" href="https://www.youtube.com/@baerstudio">
+            <Youtube size={18} aria-hidden="true" /> @baerstudio on YouTube
+          </a>
           <small>© 2026 Baer Digital Studios · A division of B. East Digital Media LLC</small>
         </div>
       </footer>
