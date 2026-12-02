@@ -48,7 +48,7 @@ function AppProject({ project }: { project: (typeof projects)[number] }) {
   return (
     <article className="selected-project">
       <Dialog>
-        <ProjectThumbnail image={project.image} name={project.name} />
+        <ProjectThumbnail image={project.image} name={project.name} caption={project.caption} />
         <DialogContent className="cinema-film-dialog selected-project-dialog">
           <DialogTitle>{project.name}</DialogTitle>
           <DialogDescription>{project.description}</DialogDescription>
@@ -62,7 +62,6 @@ function AppProject({ project }: { project: (typeof projects)[number] }) {
           )}
         </DialogContent>
       </Dialog>
-      <div className="work-caption"><h3>{project.name}</h3><p>{project.caption}</p></div>
     </article>
   );
 }

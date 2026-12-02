@@ -22,8 +22,7 @@ export default function VideoPopup({ vimeoId, title, caption, poster, scope, web
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <article className="selected-project">
-        <ProjectThumbnail image={posterUrl} name={title} action="Watch video" className={poster ? 'video-custom-poster' : ''} />
-        <div className="work-caption"><h3>{title}</h3><p>{caption}</p></div>
+        <ProjectThumbnail image={posterUrl} name={title} caption={caption} action="Watch video" className={poster ? 'video-custom-poster' : ''} />
       </article>
 
       <DialogContent className="cinema-film-dialog selected-project-dialog">

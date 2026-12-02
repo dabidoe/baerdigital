@@ -9,8 +9,8 @@ export const clientWorkDetails = {
   paddock: {
     name: 'Paddock Blade',
     contribution: 'We produced five brand interview videos from 2023 to 2025 and managed a six-figure ad campaign across multiple platforms.',
-    scope: ['Produced five brand interview videos from 2023 to 2025.', 'Managed a six-figure ad campaign across multiple platforms.'],
-    website: 'https://www.paddockblade.co.uk/',
+    scope: ['Filmed on-farm demonstrations and produced five customer interview videos from 2023 to 2025.', 'Managed a six-figure ad campaign across multiple platforms.'],
+    website: 'https://paddockblade.com/',
     instagram: 'https://www.instagram.com/paddockblade/',
     youtube: 'https://www.youtube.com/@paddockblade',
   },
