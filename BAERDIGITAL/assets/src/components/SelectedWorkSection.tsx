@@ -78,11 +78,10 @@ export default function SelectedWorkSection() {
   return (
     <section id="portfolio" className="selected-work">
       <div className="cinema-section-inner">
-        <h2 className="section-heading">Selected work</h2>
+        <h2 className="section-heading">Television &amp; Advertising</h2>
         <div className="work-group selected-work-grid project-grid">
           <FeaturedClientWork />
           <VideoPopup vimeoId="707886560" title="Larry King Now" caption="Dominican Sisters Family Health Profile" poster="/larry-king-now.png" scope={['Produced the Dominican Sisters Family Health profile.']} youtube="https://www.youtube.com/@LarryKing" />
-          <AppProject project={onRecord} />
           <VideoPopup vimeoId="1161859590" title={clientWorkDetails.jpMorgan.name} caption="Executive Leadership Series" preview="/previews/jp-morgan.mp4" scope={clientWorkDetails.jpMorgan.scope} website={clientWorkDetails.jpMorgan.website} />
         </div>
         <section className="work-group" aria-labelledby="software-work">
@@ -92,6 +91,7 @@ export default function SelectedWorkSection() {
             <AppProject project={renovAgent} />
             <AppProject project={mythos} />
             <AppProject project={characterFoundry} />
+            <AppProject project={onRecord} />
           </div>
         </section>
       </div>
