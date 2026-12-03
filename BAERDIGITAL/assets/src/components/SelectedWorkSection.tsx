@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from './ui/dial
 const projects = [
   {
     name: 'RenovAgent',
+    hoverVideo: '/previews/renovagent.mp4',
     caption: 'AI Renovation Planning & Estimating',
     image: '/renovagent-project.jpg',
     description: 'A renovation planning app with room visualization, material estimates, and interactive planning tools.',
@@ -18,6 +19,8 @@ const projects = [
   },
   {
     name: 'MythOS',
+    hoverVideo: '/previews/mythos.mp4',
+    localVideo: '/ai-media/mythos-reel.mp4',
     caption: 'AI WORLDBUILDING & INTERACTIVE STORYTELLING',
     image: '/mythos-project.jpg',
     description: 'An interactive storytelling platform for building characters, exploring worlds, and playing through stories.',
@@ -26,6 +29,7 @@ const projects = [
   },
   {
     name: 'On Record',
+    hoverVideo: '/previews/on-record.mp4',
     caption: 'Sports Apparel Storefront',
     image: '/on-record-project.jpg',
     description: 'A sports apparel brand with original shirt designs and a storefront built around fan rivalries.',
@@ -35,6 +39,7 @@ const projects = [
   },
   {
     name: 'Character Foundry',
+    hoverVideo: '/previews/character-foundry.mp4',
     caption: 'AI Character Creation Platform',
     image: 'https://i.ytimg.com/vi/BzZD3ZtrBtg/hqdefault.jpg',
     description: 'A tabletop RPG tool for creating characters, maps, items, and spells.',
@@ -50,7 +55,7 @@ function AppProject({ project }: { project: (typeof projects)[number] }) {
   return (
     <article className="selected-project">
       <Dialog>
-        <ProjectThumbnail image={project.image} name={project.name} caption={project.caption} />
+        <ProjectThumbnail image={project.image} name={project.name} caption={project.caption} preview={project.hoverVideo} />
         <DialogContent className="cinema-film-dialog selected-project-dialog">
           <DialogTitle>{project.name}</DialogTitle>
           <DialogDescription>{project.description}</DialogDescription>
@@ -58,6 +63,12 @@ function AppProject({ project }: { project: (typeof projects)[number] }) {
           <ProjectLinks name={project.name} website={project.website} />
           {project.preview && (
             <iframe className="selected-project-player" src={project.preview} title={`${project.name} demo on YouTube`} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+          )}
+          {project.localVideo && (
+            <video className="selected-project-player" controls playsInline preload="none" poster="/ai-media/mythos-reel.jpg" aria-label="MythOS product reel">
+              <source src={project.localVideo} type="video/mp4" />
+              <track kind="captions" src="/ai-media/mythos-reel.vtt" srcLang="en" label="English" />
+            </video>
           )}
           {project.sitePreview && (
             <section className="project-site-preview">

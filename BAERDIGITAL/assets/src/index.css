@@ -507,17 +507,22 @@ section[id] { scroll-margin-top: 64px; }
   width: 44px;
   height: 44px;
   place-items: center;
-  color: #fff;
-  background: #05080dda;
-  border: 1px solid #ffffff60;
-  border-radius: 50%;
+  color: #ffffff9c;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  transition: color .18s ease;
 }
-.cinema-reel-toggle:hover { background: #111c24; }
+.cinema-reel-toggle svg { filter: drop-shadow(0 1px 4px #000c); }
+.cinema-reel-toggle:hover, .cinema-reel-toggle:focus-visible { color: #fff; }
 .cinema-reel-toggle:focus-visible, .site-footer-social:focus-visible {
   outline: 2px solid #e7ffff;
   outline-offset: 4px;
 }
 .site-footer-social {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
   display: inline-flex;
   gap: 8px;
   align-items: center;
@@ -530,7 +535,8 @@ section[id] { scroll-margin-top: 64px; }
 @media (max-width: 767px) {
   .cinema-hero { min-height: clamp(374px, 53svh, 518px); }
   .cinema-reel video { object-position: 64% 43%; }
-  .cinema-reel-toggle { top: 18px; right: auto; bottom: auto; left: 18px; }
+  .cinema-reel-toggle { right: 13px; bottom: 10px; }
+  .cinema-hero h1 { padding-right: 20px; }
   .cinema-hero h1 { font-size: clamp(31px, 8.5vw, 52px); }
   .cinema-reel::after {
     background: linear-gradient(0deg, #030608ec 4%, #03060850 46%, transparent 74%),

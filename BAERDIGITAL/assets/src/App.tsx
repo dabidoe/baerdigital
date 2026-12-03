@@ -21,8 +21,8 @@ export default function App() {
         <ClientLogos />
         <div className="site-footer">
           <img className="cinema-wordmark" src="/baer-digital-logo.png" alt="Baer Digital Studios" width="700" height="233" />
-          <a className="site-footer-social" href="https://www.youtube.com/@baerstudio">
-            <Youtube size={18} aria-hidden="true" /> @baerstudio on YouTube
+          <a className="site-footer-social" href="https://www.youtube.com/@baerstudio" aria-label="Baer Digital Studios on YouTube">
+            <Youtube size={20} aria-hidden="true" />
           </a>
           <small>© 2026 Baer Digital Studios · A division of B. East Digital Media LLC</small>
         </div>

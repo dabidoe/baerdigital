@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 
-const reel = '/baer-home-motion-v3.mp4';
+const reel = '/baer-home-motion-v4.mp4';
 export default function HeroSection() {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -39,7 +39,7 @@ export default function HeroSection() {
       <div className="cinema-reel">
         <video
           ref={video}
-          poster="/baer-home-motion-v3.jpg"
+          poster="/baer-home-motion-v4.jpg"
           muted
           loop
           playsInline
@@ -54,7 +54,7 @@ export default function HeroSection() {
       </div>
       <button className="cinema-reel-toggle" type="button" onClick={toggleReel}
         aria-label={playing ? 'Pause studio reel' : 'Play studio reel'}>
-        {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
+        {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
       </button>
     </section>
   );
