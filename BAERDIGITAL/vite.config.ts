@@ -57,6 +57,8 @@ export default defineConfig({
         ai: path.resolve(__dirname, 'ai/index.html'),
       },
     },
+    // Keep the entry bundles standalone for cached or mixed-version deployments.
+    modulePreload: { polyfill: false },
     sourcemap: false,
     minify: 'terser'
   }
