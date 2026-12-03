@@ -92,10 +92,10 @@ function ThumbnailPreview({ src }: { src: string }) {
       autoPlay
       muted
       playsInline
+      loop
       preload="none"
       aria-hidden="true"
       onPlaying={() => setPlaying(true)}
-      onEnded={() => setPlaying(false)}
       onError={() => setPlaying(false)}
     />
   );

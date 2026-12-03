@@ -1,11 +1,15 @@
-import { useState } from 'react';
 import ProjectThumbnail from './ProjectThumbnail';
 import ProjectLinks from './ProjectLinks';
 import ProjectScope from './ProjectScope';
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from './ui/dialog';
+import { ProjectShareLink, WorkDialog } from './WorkDialog';
+import { DialogContent, DialogDescription, DialogTitle } from './ui/dialog';
 
 interface VideoPopupProps {
   vimeoId: string;
+  slug: string;
+  description?: string;
+  value: string;
+  related?: { title: string; href: string; description: string };
   title: string;
   caption: string;
   poster?: string;
@@ -16,21 +20,21 @@ interface VideoPopupProps {
   youtube?: string;
 }
 
-export default function VideoPopup({ vimeoId, title, caption, poster, preview, localVideo, scope, website, youtube }: VideoPopupProps) {
-  const [isOpen, setIsOpen] = useState(false);
+export default function VideoPopup({ vimeoId, slug, title, caption, description, value, poster, preview, localVideo, scope, website, youtube, related }: VideoPopupProps) {
   const baseUrl = `https://player.vimeo.com/video/${vimeoId}?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479`;
   const posterUrl = poster ?? `https://vumbnail.com/${vimeoId}.jpg`;
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <article className="selected-project">
+    <WorkDialog slug={slug} title={title}>
+      <article className="selected-project" id={slug}>
         <ProjectThumbnail image={posterUrl} name={title} caption={caption} preview={preview} action="Watch video" className={poster ? 'video-custom-poster' : ''} />
       </article>
 
       <DialogContent className="cinema-film-dialog selected-project-dialog">
         <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{caption}</DialogDescription>
-        <ProjectScope items={scope} />
+        <DialogDescription>{description ?? caption}</DialogDescription>
+        <ProjectScope items={scope} value={value} />
+        <ProjectShareLink slug={slug} />
         {(website || youtube) && <ProjectLinks name={title} website={website} youtube={youtube} />}
         <div className="aspect-video w-full overflow-hidden bg-black">
           {localVideo ? (
@@ -56,7 +60,14 @@ export default function VideoPopup({ vimeoId, title, caption, poster, preview, l
             />
           )}
         </div>
+        {related && (
+          <aside className="related-work">
+            <h3>More documentary work</h3>
+            <a href={related.href} target="_blank" rel="noopener noreferrer">{related.title} on Vimeo ↗</a>
+            <p>{related.description}</p>
+          </aside>
+        )}
       </DialogContent>
-    </Dialog>
+    </WorkDialog>
   );
 }

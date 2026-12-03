@@ -2,9 +2,27 @@ import ProjectLinks from './ProjectLinks';
 import ProjectThumbnail from './ProjectThumbnail';
 import ProjectScope from './ProjectScope';
 import { clientWorkDetails } from './clientWorkDetails';
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from './ui/dialog';
+import { ProjectShareLink, WorkDialog } from './WorkDialog';
+import { DialogContent, DialogDescription, DialogTitle } from './ui/dialog';
 
-const cases = [
+type ClientCase = {
+  id: string;
+  name: string;
+  caption: string;
+  description: string;
+  scope: string[];
+  value: string;
+  poster: string;
+  preview: string;
+  film: { title: string; src: string };
+  interview?: { title: string; src: string };
+  website?: string;
+  instagram?: string;
+  youtube?: string;
+  results?: { sales: string; context: string; retail: string; listing: string };
+};
+
+const cases: ClientCase[] = [
   {
     id: 'bremoir-watches',
     ...clientWorkDetails.bremoir,
@@ -12,12 +30,15 @@ const cases = [
     description: 'An Art Deco watch inspired by the Chrysler Building.',
     film: { title: 'Bremoir Lexington product ad', src: 'https://www.youtube-nocookie.com/embed/N1HYHvNQthg' },
     poster: '/bremoir-lexington-case.jpg',
+    preview: '/previews/bremoir.mp4',
+    value: 'The watch’s Art Deco details became the story of the launch, with a product film and a paid campaign built around it.',
   },
   {
     id: 'paddock-blade',
     ...clientWorkDetails.paddock,
     caption: 'Agricultural Product Launch · U.S. & Canada',
     description: 'We supported Paddock Blade’s U.S. and Canadian launch. The tow-behind cleaner helps horse owners and farm operators pick up manure in the field instead of raking by hand.',
+    value: 'Prospective buyers could see what the Blade did on real farms and hear from the people who used it before deciding whether it fit their operation.',
     results: {
       sales: '200% sales increase',
       context: 'Reported following the U.S. and Canadian rollout.',
@@ -34,15 +55,16 @@ const cases = [
 export default function FeaturedClientWork() {
   return (
     <>
-      {cases.map(({ id, name, caption, description, scope, film, interview, poster, website, instagram, youtube, results, preview }) => (
+      {cases.map(({ id, name, caption, description, scope, value, film, interview, poster, website, instagram, youtube, results, preview }) => (
         <article className="selected-project" id={id} key={id}>
-          <Dialog>
+          <WorkDialog slug={id} title={name}>
             <ProjectThumbnail image={poster} name={name} caption={caption} preview={preview} />
             <DialogContent className="cinema-film-dialog selected-project-dialog">
               <DialogTitle>{name}</DialogTitle>
               <p className="case-category">{caption}</p>
               <DialogDescription>{description}</DialogDescription>
-              <ProjectScope items={scope} />
+              <ProjectScope items={scope} value={value} />
+              <ProjectShareLink slug={id} />
               {results && (
                 <div className="case-results">
                   <h3>Launch results</h3>
@@ -59,7 +81,7 @@ export default function FeaturedClientWork() {
                 </details>
               )}
             </DialogContent>
-          </Dialog>
+          </WorkDialog>
         </article>
       ))}
     </>

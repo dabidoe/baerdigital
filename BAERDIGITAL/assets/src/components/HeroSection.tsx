@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 
-const reel = '/baer-home-motion-v5.mp4';
+const reel = '/baer-home-motion-v6.mp4';
 export default function HeroSection() {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -39,7 +39,7 @@ export default function HeroSection() {
       <div className="cinema-reel">
         <video
           ref={video}
-          poster="/baer-home-motion-v5.jpg"
+          poster="/baer-home-motion-v6.jpg"
           muted
           loop
           playsInline
