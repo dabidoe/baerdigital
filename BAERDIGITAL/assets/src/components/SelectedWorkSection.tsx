@@ -87,6 +87,7 @@ export default function SelectedWorkSection() {
         </div>
         <section className="work-group" aria-labelledby="software-work">
           <h2 id="software-work" className="section-heading">Software &amp; interactive</h2>
+          <p className="portfolio-ai-link"><a href="/ai">Explore our AI films and interactive work ↗</a></p>
           <div className="selected-work-grid project-grid">
             <AppProject project={renovAgent} />
             <AppProject project={mythos} />

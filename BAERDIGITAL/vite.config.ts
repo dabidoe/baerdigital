@@ -36,6 +36,12 @@ export default defineConfig({
         const inlinedHtml = html.replace(stylesheetPattern, `<style>${css}</style>`)
 
         fs.writeFileSync(indexPath, inlinedHtml)
+        // Emit a real extensionless /ai route for hosts which resolve ai.html.
+        fs.renameSync(
+          path.resolve(__dirname, 'dist/ai/index.html'),
+          path.resolve(__dirname, 'dist/ai.html'),
+        )
+        fs.rmdirSync(path.resolve(__dirname, 'dist/ai'))
       }
     }
   ],
@@ -45,6 +51,12 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        ai: path.resolve(__dirname, 'ai/index.html'),
+      },
+    },
     sourcemap: false,
     minify: 'terser'
   }

@@ -1,6 +1,7 @@
 const links = [
   ['Work', '#portfolio'],
   ['Services', '#services'],
+  ['AI', '/ai'],
   ['Work with us', '#contact'],
 ];
 

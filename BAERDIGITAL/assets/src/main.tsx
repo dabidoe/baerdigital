@@ -7,6 +7,9 @@ function Main() {
   useEffect(() => {
     // Handle /portfolio URL from external links (like LinkedIn)
     const path = window.location.pathname;
+    if (path === '/' && ['#portfolio', '#services', '#contact'].includes(window.location.hash)) {
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: 'start' });
+    }
     if (path === '/portfolio' || path === '/portfolio/') {
       // Wait for DOM to fully load, then scroll to portfolio
       const timer = setTimeout(() => {
