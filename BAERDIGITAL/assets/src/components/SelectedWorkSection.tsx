@@ -1,10 +1,9 @@
 import ProjectThumbnail from './ProjectThumbnail';
 import ProjectLinks from './ProjectLinks';
-import ProjectScope from './ProjectScope';
 import FeaturedClientWork from './FeaturedClientWork';
 import VideoPopup from './VideoPopup';
 import ProjectSitePreview from './ProjectSitePreview';
-import { ProjectShareLink, WorkDialog, WorkDialogProvider } from './WorkDialog';
+import { WorkDialog, WorkDialogProvider } from './WorkDialog';
 import { clientWorkDetails } from './clientWorkDetails';
 import { DialogContent, DialogDescription, DialogTitle } from './ui/dialog';
 
@@ -15,8 +14,6 @@ type AppProjectDetails = {
   caption: string;
   image: string;
   description: string;
-  scope: string[];
-  value: string;
   website?: string;
   preview?: string;
   localVideo?: string;
@@ -30,9 +27,7 @@ const projects: AppProjectDetails[] = [
     hoverVideo: '/previews/renovagent.mp4',
     caption: 'AI Renovation Planning & Estimating',
     image: '/renovagent-project.jpg',
-    description: 'A web app for visualizing renovations, choosing finishes, and estimating materials.',
-    scope: ['Built the room visualization, materials, and estimating workflows.', 'Produced the product demo video.'],
-    value: 'Homeowners can see a possible result and turn it into a plan in the same place, without starting over in a spreadsheet.',
+    description: 'We built RenovAgent so homeowners can preview finishes on a photo of their room and turn those choices into a materials estimate.',
     preview: 'https://www.youtube-nocookie.com/embed/E97iGaoiMz4',
     screenshots: [
       { src: '/site-previews/renovagent-samples.jpg', alt: 'RenovAgent sample-room picker', caption: 'Start with a room photo or a sample room.' },
@@ -47,9 +42,7 @@ const projects: AppProjectDetails[] = [
     localVideo: '/ai-media/mythos-reel.mp4',
     caption: 'AI Worldbuilding & Interactive Storytelling',
     image: '/mythos-project.jpg',
-    description: 'A platform for building worlds, creating characters, and playing narrative games in the browser.',
-    scope: ['Built the web app, character creator, and interactive maps.', 'Connected AI-driven narration with the game’s characters and persistent world state.'],
-    value: 'Players’ choices can change what the world and its characters remember, rather than resetting the story after each interaction.',
+    description: 'A browser-based world builder and narrative game engine. Create characters and play through stories where people remember what you did.',
     website: 'https://www.mythos.quest/',
   },
   {
@@ -58,9 +51,7 @@ const projects: AppProjectDetails[] = [
     hoverVideo: '/previews/on-record.mp4',
     caption: 'Sports Apparel Storefront',
     image: '/on-record-project.jpg',
-    description: 'A sports apparel brand with original shirt designs built around fan rivalries.',
-    scope: ['Designed the apparel graphics.', 'Built the online storefront and organized the collection by rivalry.'],
-    value: 'The graphics, product pages, and storefront share the same point of view. Fans can find a design that speaks to their team without digging through a generic catalog.',
+    description: 'We designed the shirts and built an online storefront organized around sports rivalries.',
     website: 'https://onrecord.davebaereastridge.workers.dev/',
   },
   {
@@ -69,9 +60,7 @@ const projects: AppProjectDetails[] = [
     hoverVideo: '/previews/character-foundry.mp4',
     caption: 'AI Character Creation Platform',
     image: 'https://i.ytimg.com/vi/BzZD3ZtrBtg/hqdefault.jpg',
-    description: 'A tabletop RPG tool for creating characters, maps, items, and spells.',
-    scope: ['Built the web app and product landing page.', 'Produced a promotional video showing how the tools work.'],
-    value: 'Game masters can create and organize game-ready assets together, instead of moving between separate image and campaign tools.',
+    description: 'A browser tool we built for tabletop game masters to create and organize characters, maps, items, and spells for their campaigns.',
     website: 'https://characterfoundry.pages.dev/',
     preview: 'https://www.youtube-nocookie.com/embed/BzZD3ZtrBtg',
   },
@@ -84,13 +73,6 @@ function AppProject({ project }: { project: AppProjectDetails }) {
         <ProjectThumbnail image={project.image} name={project.name} caption={project.caption} preview={project.hoverVideo} />
         <DialogContent className="cinema-film-dialog selected-project-dialog">
           <DialogTitle>{project.name}</DialogTitle>
-          <DialogDescription>{project.description}</DialogDescription>
-          <ProjectScope items={project.scope} value={project.value} />
-          <ProjectShareLink slug={project.slug} />
-          {project.website && <ProjectLinks name={project.name} website={project.website} />}
-          {(project.website || project.screenshots) && (
-            <ProjectSitePreview name={project.name} website={project.website} screenshots={project.screenshots} />
-          )}
           {project.preview && (
             <iframe className="selected-project-player" src={project.preview} title={`${project.name} demo on YouTube`} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
           )}
@@ -99,6 +81,11 @@ function AppProject({ project }: { project: AppProjectDetails }) {
               <source src={project.localVideo} type="video/mp4" />
               <track kind="captions" src="/ai-media/mythos-reel.vtt" srcLang="en" label="English" />
             </video>
+          )}
+          <DialogDescription>{project.description}</DialogDescription>
+          {project.website && <ProjectLinks name={project.name} website={project.website} />}
+          {(project.website || project.screenshots) && (
+            <ProjectSitePreview name={project.name} website={project.website} screenshots={project.screenshots} />
           )}
         </DialogContent>
       </WorkDialog>
@@ -121,25 +108,22 @@ export default function SelectedWorkSection() {
               vimeoId="707886560"
               title="Larry King Now"
               caption="Dominican Sisters Family Health Profile"
-              description="A broadcast profile of the Dominican Sisters Family Health team and its home-care work."
+              description="We produced and filmed this Larry King Now segment on the Dominican Sisters Family Health team, following clinicians into patients’ homes."
               poster="/larry-king-now.png"
               preview="/previews/larry-king.mp4"
-              localVideo="/films/larry-king-now.mp4"
-              scope={['Produced the healthcare profile and filmed interviews and home-care footage on location.']}
-              value="The segment showed what care looks like in a patient’s home, putting the people and day-to-day work at the center of the story."
-              youtube="https://www.youtube.com/@LarryKing"
+              localVideo="/films/larry-king-now-audio.mp4"
+              playOnOpen={false}
+              showLink="https://www.imdb.com/title/tt2322438/"
             />
             <VideoPopup
               slug="envy"
               vimeoId="707936288"
               title="Envy"
               caption="Austrian documentary featuring Julian Schnabel"
-              description="An Austrian documentary featuring Julian Schnabel. This excerpt includes a Four Seasons interview and a look at $uperHubs, Sandra Navidi’s book on the networks behind global finance."
+              description="An Austrian documentary featuring Julian Schnabel. We filmed interviews and location footage, including the Four Seasons sequence in this excerpt."
               poster="/envy-documentary.jpg"
               preview="/previews/envy.mp4"
               localVideo="/films/envy-excerpt.mp4"
-              scope={['Shot documentary interview and location footage.']}
-              value="The location and detail shots establish the world the interview is talking about, so the story can move beyond a talking head."
               related={{ title: 'Motherhood in Finance', href: 'https://vimeo.com/677281820', description: 'A separate CBS documentary excerpt about motherhood in competitive finance.' }}
             />
             <VideoPopup
@@ -147,10 +131,8 @@ export default function SelectedWorkSection() {
               vimeoId="1161859590"
               title={clientWorkDetails.jpMorgan.name}
               caption="Executive Leadership Series"
-              description="Executive interviews recorded at J.P. Morgan’s Global Technology Expo."
+              description="We filmed multi-camera interviews at J.P. Morgan’s Global Technology Expo and edited them for internal communications and promotion."
               preview="/previews/jp-morgan.mp4"
-              scope={clientWorkDetails.jpMorgan.scope}
-              value="The team came away with edited leadership interviews they could use for internal communications and promotional cuts."
               website={clientWorkDetails.jpMorgan.website}
             />
           </div>

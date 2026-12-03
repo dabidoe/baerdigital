@@ -1,8 +1,7 @@
 import ProjectLinks from './ProjectLinks';
 import ProjectThumbnail from './ProjectThumbnail';
-import ProjectScope from './ProjectScope';
 import { clientWorkDetails } from './clientWorkDetails';
-import { ProjectShareLink, WorkDialog } from './WorkDialog';
+import { WorkDialog } from './WorkDialog';
 import { DialogContent, DialogDescription, DialogTitle } from './ui/dialog';
 
 type ClientCase = {
@@ -10,8 +9,6 @@ type ClientCase = {
   name: string;
   caption: string;
   description: string;
-  scope: string[];
-  value: string;
   poster: string;
   preview: string;
   film: { title: string; src: string };
@@ -27,18 +24,16 @@ const cases: ClientCase[] = [
     id: 'bremoir-watches',
     ...clientWorkDetails.bremoir,
     caption: 'The Lexington Product Ad',
-    description: 'An Art Deco watch inspired by the Chrysler Building.',
+    description: 'Bremoir’s Lexington takes its cues from the Chrysler Building. We filmed the launch spot and ran the paid campaign.',
     film: { title: 'Bremoir Lexington product ad', src: 'https://www.youtube-nocookie.com/embed/N1HYHvNQthg' },
     poster: '/bremoir-lexington-case.jpg',
     preview: '/previews/bremoir.mp4',
-    value: 'The watch’s Art Deco details became the story of the launch, with a product film and a paid campaign built around it.',
   },
   {
     id: 'paddock-blade',
     ...clientWorkDetails.paddock,
     caption: 'Agricultural Product Launch · U.S. & Canada',
-    description: 'We supported Paddock Blade’s U.S. and Canadian launch. The tow-behind cleaner helps horse owners and farm operators pick up manure in the field instead of raking by hand.',
-    value: 'Prospective buyers could see what the Blade did on real farms and hear from the people who used it before deciding whether it fit their operation.',
+    description: 'For Paddock Blade’s U.S. and Canadian launch, we filmed the tow-behind cleaner in use on farms, produced five customer interviews, and managed a six-figure ad campaign.',
     results: {
       sales: '200% sales increase',
       context: 'Reported following the U.S. and Canadian rollout.',
@@ -55,16 +50,15 @@ const cases: ClientCase[] = [
 export default function FeaturedClientWork() {
   return (
     <>
-      {cases.map(({ id, name, caption, description, scope, value, film, interview, poster, website, instagram, youtube, results, preview }) => (
+      {cases.map(({ id, name, caption, description, film, interview, poster, website, instagram, youtube, results, preview }) => (
         <article className="selected-project" id={id} key={id}>
           <WorkDialog slug={id} title={name}>
             <ProjectThumbnail image={poster} name={name} caption={caption} preview={preview} />
             <DialogContent className="cinema-film-dialog selected-project-dialog">
               <DialogTitle>{name}</DialogTitle>
               <p className="case-category">{caption}</p>
+              <iframe className="selected-project-player" src={film.src} title={film.title} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
               <DialogDescription>{description}</DialogDescription>
-              <ProjectScope items={scope} value={value} />
-              <ProjectShareLink slug={id} />
               {results && (
                 <div className="case-results">
                   <h3>Launch results</h3>
@@ -73,7 +67,6 @@ export default function FeaturedClientWork() {
                 </div>
               )}
               <ProjectLinks name={name} website={website} instagram={instagram} youtube={youtube} />
-              <iframe className="selected-project-player" src={film.src} title={film.title} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
               {interview && (
                 <details className="case-demo">
                   <summary>Watch an interview excerpt</summary>
