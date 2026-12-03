@@ -354,6 +354,13 @@ section[id] { scroll-margin-top: 64px; }
 .work-caption-title { font-size: clamp(19px, 2.5vw, 34px); font-weight: 750; line-height: 1.1; }
 .work-caption-detail { color: #e2edf3; font-size: clamp(12px, 1.25vw, 16px); line-height: 1.3; }
 .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px) clamp(16px, 2.2vw, 34px); }
+@media (min-width: 768px) {
+  .film-work-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .film-work-grid > .selected-project { grid-column: span 2; }
+  .film-work-grid > .selected-project:nth-child(-n+2) { grid-column: span 3; }
+  .film-work-grid > .selected-project:nth-child(n+3) .work-caption-title { font-size: clamp(18px, 2vw, 28px); }
+  .film-work-grid > .selected-project:nth-child(n+3) .work-caption { padding-inline: clamp(12px, 1.4vw, 24px); }
+}
 .case-results h3 { margin-bottom: 3px; color: #f4f7f8; font-size: 15px; }
 .case-results p { color: #e0e9ee; font-size: 14px; }
 .case-results p + p { margin-top: 4px; }

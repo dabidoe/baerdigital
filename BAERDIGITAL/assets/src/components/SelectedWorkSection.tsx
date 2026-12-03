@@ -90,9 +90,10 @@ export default function SelectedWorkSection() {
     <section id="portfolio" className="selected-work">
       <div className="cinema-section-inner">
         <h2 className="section-heading">Television &amp; Advertising</h2>
-        <div className="work-group selected-work-grid project-grid">
+        <div className="work-group selected-work-grid project-grid film-work-grid">
           <FeaturedClientWork />
           <VideoPopup vimeoId="707886560" title="Larry King Now" caption="Dominican Sisters Family Health Profile" poster="/larry-king-now.png" preview="/previews/larry-king.mp4" scope={['Produced the Dominican Sisters Family Health profile.']} youtube="https://www.youtube.com/@LarryKing" />
+          <VideoPopup vimeoId="707936288" title="Envy" caption="Austrian documentary featuring Julian Schnabel" poster="/envy-documentary.jpg" preview="/previews/envy.mp4" localVideo="/films/envy-excerpt.mp4" scope={['Documentary interview and location footage.']} />
           <VideoPopup vimeoId="1161859590" title={clientWorkDetails.jpMorgan.name} caption="Executive Leadership Series" preview="/previews/jp-morgan.mp4" scope={clientWorkDetails.jpMorgan.scope} website={clientWorkDetails.jpMorgan.website} />
         </div>
         <section className="work-group" aria-labelledby="software-work">
