@@ -27,7 +27,7 @@ const cases = [
     film: { title: 'Paddock Blade product demo', src: 'https://www.youtube-nocookie.com/embed/pD4u4mPgwjk' },
     interview: { title: 'Paddock Blade interview excerpt', src: 'https://player.vimeo.com/video/883016515' },
     poster: '/paddock-blade-case.jpg',
-    preview: '/previews/paddock-blade.mp4',
+    preview: '/previews/paddock-blade-tow.mp4',
   },
 ];
 
