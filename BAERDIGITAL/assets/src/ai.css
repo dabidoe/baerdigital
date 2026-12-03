@@ -54,7 +54,8 @@ p:not(.ai-kicker) { color: var(--ai-muted); }
 .ai-mythos { display: grid; grid-template-columns: minmax(0,.7fr) minmax(0,1.25fr); align-items: center; gap: clamp(1.4rem, 5vw, 5.5rem); padding-block: clamp(2.8rem, 6vw, 6rem); }
 .ai-mythos-text p:not(.ai-kicker) { margin-bottom: .8rem; }
 .ai-mythos-reel video { width: 100%; height: auto; background: #0e1416; border: 1px solid var(--ai-line); border-radius: 6px; }
-.ai-mythos-reel figcaption { color: var(--ai-muted); font-size: .8rem; margin-top: .6rem; }
+.ai-mythos-title { display: flex; align-items: center; gap: clamp(.6rem, 1.5vw, 1rem); }
+.ai-mythos-title img { width: clamp(2.8rem, 5vw, 4.4rem); height: auto; flex: none; }
 .ai-section { padding-block: clamp(2.8rem, 5vw, 5rem); }
 .ai-section + .ai-section { border-top: 1px solid var(--ai-line); }
 .ai-project-grid, .ai-offering-grid { display: grid; gap: 1rem; margin-top: 1.65rem; }
