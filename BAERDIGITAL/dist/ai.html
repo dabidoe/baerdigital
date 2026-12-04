@@ -17,9 +17,9 @@
   <link rel="icon" type="image/png" href="/assets/tiny%20logo%20favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="/assets/ai-UIhne6Uv.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/ai-Cxzc0VD4.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="/assets/ai-CB5XU6HN.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/ai-DJDyPDkw.css">
 </head>
 <body>
   <a class="ai-skip" href="#main">Skip to content</a>
@@ -31,11 +31,7 @@
   </header>
   <main id="main">
     <section class="ai-wrap ai-opening">
-      <div class="ai-intro">
-        <p class="ai-kicker">Baer Digital Studios / AI</p>
-        <h1>AI films and<br class="ai-desktop"> software.</h1>
-        <p class="ai-lead">We make animated films and music videos, and build AI tools people can use.</p>
-      </div>
+      <h1>AI films &amp; software</h1>
       <article class="ai-feature" aria-labelledby="super-intelligent">
         <div class="ai-media ai-film-player">
           <a class="ai-poster" href="https://www.youtube.com/watch?v=N0IYRGkpWZQ" data-youtube="N0IYRGkpWZQ" data-title="Super Intelligent" aria-label="Play Super Intelligent">
@@ -60,32 +56,23 @@
       <div class="ai-wrap ai-section">
         <h2 id="products">AI products</h2>
         <div class="ai-product-grid">
-          <article class="ai-product" id="renovagent" aria-labelledby="renovagent-title">
-            <figure class="ai-product-media">
-              <video controls playsinline preload="none" poster="/ai-media/renovagent-demo-30.jpg" width="1280" height="720" aria-label="RenovAgent product demo, 30 seconds">
-                <source src="/ai-media/renovagent-demo-30.mp4" type="video/mp4" />
-                <a href="/ai-media/renovagent-demo-30.mp4">Download the RenovAgent demo</a>
-              </video>
-            </figure>
-            <div class="ai-product-copy">
-              <p class="ai-kicker">Renovation planning</p>
-              <h3 id="renovagent-title">RenovAgent</h3>
-              <p>Preview paint and flooring on a photo of your room, then see the materials and estimated cost change as you try different finishes.</p>
-            </div>
+          <article class="ai-product" id="renovagent">
+            <a class="ai-product-card ai-product-renovagent" href="/ai-media/renovagent-demo-30.mp4"
+              data-product="renovagent" data-preview="/previews/renovagent.mp4" aria-label="Watch the RenovAgent demo">
+              <img class="ai-product-art" src="/renovagent-project.jpg" alt="" loading="lazy" />
+              <img class="ai-product-logo" src="/ai-media/renovagent-mark.png" alt="" width="256" height="256" loading="lazy" />
+              <span class="ai-product-caption"><strong>RenovAgent</strong><span>Renovation planning</span></span>
+            </a>
+            <p class="ai-product-copy">Preview paint and flooring on a photo of your room, then see the materials and estimated cost change as you try different finishes.</p>
           </article>
-          <article class="ai-product" id="mythos" aria-labelledby="mythos-title">
-            <figure class="ai-product-media">
-              <video controls playsinline preload="none" poster="/ai-media/mythos-reel.jpg" width="1920" height="1080" aria-label="MythOS portfolio reel">
-                <source src="/ai-media/mythos-reel.mp4" type="video/mp4" />
-                <track kind="captions" src="/ai-media/mythos-reel.vtt" srclang="en" label="English" />
-                <a href="/ai-media/mythos-reel.mp4">Download the MythOS reel</a>
-              </video>
-            </figure>
-            <div class="ai-product-copy">
-              <p class="ai-kicker">Narrative game builder</p>
-              <h3 id="mythos-title" class="ai-mythos-title"><img src="/ai-media/mythos-logo.png" alt="" width="160" height="168" loading="lazy" />MythOS</h3>
-              <p>Build worlds that remember. Write your own dialogue, play on a 3D board, and come back to characters who remember what you did.</p>
-            </div>
+          <article class="ai-product" id="mythos">
+            <a class="ai-product-card ai-product-mythos" href="/ai-media/mythos-reel.mp4"
+              data-product="mythos" data-preview="/previews/mythos.mp4" aria-label="Watch the MythOS reel">
+              <img class="ai-product-art" src="/mythos-project.jpg" alt="" loading="lazy" />
+              <img class="ai-product-logo" src="/ai-media/mythos-logo.png" alt="" width="160" height="168" loading="lazy" />
+              <span class="ai-product-caption"><strong>MythOS</strong><span>Narrative game builder</span></span>
+            </a>
+            <p class="ai-product-copy">Build worlds that remember. Write your own dialogue, play on a 3D board, and come back to characters who remember what you did.</p>
           </article>
         </div>
       </div>
@@ -125,6 +112,10 @@
       <a class="ai-button" href="mailto:contact@baerdigitalstudios.com">Email Baer Digital <span aria-hidden="true">↗</span></a>
     </section>
   </main>
-  <footer class="ai-wrap ai-footer"><a href="/">Baer Digital Studios</a><span>A division of B. East Digital Media LLC</span></footer>
+  <dialog class="ai-demo" aria-labelledby="ai-demo-title">
+    <header><h2 id="ai-demo-title"></h2><form method="dialog"><button type="submit" aria-label="Close demo" autofocus>×</button></form></header>
+    <div class="ai-demo-media"></div>
+  </dialog>
+  <footer class="ai-wrap ai-footer"><a href="/">Baer Digital Studios</a></footer>
 </body>
 </html>

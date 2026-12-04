@@ -24,7 +24,7 @@ export default function App() {
           <a className="site-footer-social" href="https://www.youtube.com/@baerstudio" aria-label="Baer Digital Studios on YouTube">
             <Youtube size={20} aria-hidden="true" />
           </a>
-          <small>© 2026 Baer Digital Studios · A division of B. East Digital Media LLC</small>
+          <small>© 2026 Baer Digital Studios</small>
         </div>
       </footer>
     </div>
