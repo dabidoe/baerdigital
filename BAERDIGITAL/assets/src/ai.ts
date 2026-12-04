@@ -21,9 +21,30 @@ const demoMedia = demo?.querySelector('.ai-demo-media');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const connection = (navigator as Navigator & { connection?: EventTarget & { saveData?: boolean } }).connection;
 
-for (const card of document.querySelectorAll<HTMLAnchorElement>('[data-product]')) {
+const cards = [...document.querySelectorAll<HTMLAnchorElement>('[data-product]')];
+const touchOnly = matchMedia('(hover: none) and (pointer: coarse)');
+const previewControls = new Map<HTMLAnchorElement, { start: () => void; stop: () => void }>();
+const visibleCards = new Map<HTMLAnchorElement, number>();
+let activeTouchCard: HTMLAnchorElement | undefined;
+const minVisible = .72;
+
+function syncTouchPreview() {
+  const next = !touchOnly.matches || reducedMotion.matches || connection?.saveData || demo?.open || document.hidden
+    ? undefined
+    : cards.filter(card => (visibleCards.get(card) ?? 0) >= minVisible)
+        .sort((a, b) => (visibleCards.get(b) ?? 0) - (visibleCards.get(a) ?? 0))[0];
+  if (next !== activeTouchCard) {
+    if (activeTouchCard) previewControls.get(activeTouchCard)?.stop();
+    activeTouchCard = next;
+    if (next) previewControls.get(next)?.start();
+  }
+}
+
+for (const card of cards) {
   let preview: HTMLVideoElement | undefined;
+  let previewTimer: number | undefined;
   const endPreview = () => {
+    window.clearTimeout(previewTimer);
     card.classList.remove('is-previewing');
     preview?.pause();
     preview?.remove();
@@ -31,26 +52,33 @@ for (const card of document.querySelectorAll<HTMLAnchorElement>('[data-product]'
   };
   const startPreview = () => {
     const src = card.dataset.preview;
-    if (!src || preview || reducedMotion.matches || connection?.saveData || demo?.open) return;
+    if (!src || preview || reducedMotion.matches || connection?.saveData || demo?.open || document.hidden) return;
     const video = document.createElement('video');
     preview = video;
     video.className = 'ai-product-preview';
     video.muted = true;
-    video.loop = true;
+    const isTouch = touchOnly.matches;
+    video.loop = !isTouch;
     video.playsInline = true;
     video.setAttribute('aria-hidden', 'true');
     video.addEventListener('playing', () => {
-      if (preview === video) card.classList.add('is-previewing');
-    });
+      if (preview !== video) return;
+      card.classList.add('is-previewing');
+      if (isTouch) previewTimer = window.setTimeout(endPreview, 4400);
+    }, { once: true });
+    video.addEventListener('ended', endPreview, { once: true });
     video.src = src;
     card.querySelector('.ai-product-logo')?.before(video);
-    void video.play().catch(() => { if (preview === video) endPreview(); });
+    void video.play().catch(() => {
+      if (preview === video) endPreview();
+    });
   };
 
-  card.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') startPreview(); });
-  card.addEventListener('pointerleave', endPreview);
-  card.addEventListener('focus', () => { if (card.matches(':focus-visible')) startPreview(); });
-  card.addEventListener('blur', endPreview);
+  previewControls.set(card, { start: startPreview, stop: endPreview });
+  card.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse' && !touchOnly.matches) startPreview(); });
+  card.addEventListener('pointerleave', () => { if (!touchOnly.matches) endPreview(); });
+  card.addEventListener('focus', () => { if (card.matches(':focus-visible') && !touchOnly.matches) startPreview(); });
+  card.addEventListener('blur', () => { if (!touchOnly.matches) endPreview(); });
   reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) endPreview(); });
   connection?.addEventListener('change', () => { if (connection.saveData) endPreview(); });
 
@@ -80,11 +108,33 @@ for (const card of document.querySelectorAll<HTMLAnchorElement>('[data-product]'
     demoTitle.textContent = title;
     demoMedia.replaceChildren(player);
     demo.showModal();
+    syncTouchPreview();
     void player.play().catch(() => { /* Native controls still allow playback. */ });
   });
 }
 demo?.addEventListener('close', () => {
   demoMedia?.querySelector('video')?.pause();
   demoMedia?.replaceChildren();
+  syncTouchPreview();
 });
 demo?.addEventListener('click', (event) => { if (event.target === demo) demo.close(); });
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      visibleCards.set(entry.target as HTMLAnchorElement, entry.intersectionRatio);
+    }
+    syncTouchPreview();
+  }, { threshold: [0, minVisible, .9, 1], rootMargin: '-64px 0px 0px' });
+  const watchTouch = () => {
+    observer.disconnect();
+    visibleCards.clear();
+    if (touchOnly.matches) cards.forEach(card => observer.observe(card));
+    syncTouchPreview();
+  };
+  watchTouch();
+  touchOnly.addEventListener('change', watchTouch);
+  reducedMotion.addEventListener('change', syncTouchPreview);
+  connection?.addEventListener('change', syncTouchPreview);
+  document.addEventListener('visibilitychange', syncTouchPreview);
+}

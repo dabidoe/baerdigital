@@ -43,8 +43,7 @@ p:not(.ai-kicker) { color: var(--ai-muted); }
 .ai-media iframe { width: 100%; height: 100%; border: 0; }
 .ai-feature-text h2 { font-size: clamp(2rem, 3vw, 3.2rem); }
 .ai-feature-text p:not(.ai-kicker) { margin-top: .65rem; }
-.ai-process { border-top: 1px solid var(--ai-line); margin-top: .65rem; padding-top: .8rem; color: var(--ai-ink); font-size: .9rem; }
-.ai-process h3 { font: 600 .88rem/1.4 Inter, Arial, sans-serif; letter-spacing: normal; }
+.ai-feature-text p.ai-process { margin-top: .85rem; font-size: .9rem; }
 .ai-band { background: #0a0c0d; border-block: 1px solid var(--ai-line); }
 .ai-section { padding-block: clamp(2.8rem, 5vw, 5rem); }
 .ai-section + .ai-section { border-top: 1px solid var(--ai-line); }
