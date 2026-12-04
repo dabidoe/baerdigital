@@ -16,7 +16,9 @@ type ClientCase = {
   website?: string;
   instagram?: string;
   youtube?: string;
-  results?: { sales: string; context: string; retail: string; listing: string };
+  facebook?: string;
+  tiktok?: string;
+  results?: { retail: string; listing: string };
 };
 
 const cases: ClientCase[] = [
@@ -33,10 +35,8 @@ const cases: ClientCase[] = [
     id: 'paddock-blade',
     ...clientWorkDetails.paddock,
     caption: 'Agricultural Product Launch · U.S. & Canada',
-    description: 'For Paddock Blade’s U.S. and Canadian launch, we filmed the tow-behind cleaner in use on farms, produced five customer interviews, and managed a six-figure ad campaign.',
+    description: 'For Paddock Blade’s U.S. and Canadian launch, we filmed the tow-behind cleaner in use on farms and produced five customer interviews. We also managed a six-figure ad campaign across Instagram, Facebook, and TikTok.',
     results: {
-      sales: '200% sales increase',
-      context: 'Reported following the U.S. and Canadian rollout.',
       retail: 'The rollout expanded retail reach to Walmart and Tractor Supply.',
       listing: 'https://www.ruralking.com/paddock-blade-american-made-horse-paddock-cleaner-barn-red-pbred3rtl',
     },
@@ -50,10 +50,10 @@ const cases: ClientCase[] = [
 export default function FeaturedClientWork() {
   return (
     <>
-      {cases.map(({ id, name, caption, description, film, interview, poster, website, instagram, youtube, results, preview }) => (
+      {cases.map(({ id, name, caption, description, film, interview, poster, website, instagram, facebook, tiktok, youtube, results, preview }) => (
         <article className="selected-project" id={id} key={id}>
           <WorkDialog slug={id} title={name}>
-            <ProjectThumbnail image={poster} name={name} caption={caption} preview={preview} />
+            <ProjectThumbnail image={poster} name={name} caption={results ? 'Six-figure ad campaign · Over 2× ROAS' : caption} preview={preview} />
             <DialogContent className="cinema-film-dialog selected-project-dialog">
               <DialogTitle>{name}</DialogTitle>
               <p className="case-category">{caption}</p>
@@ -61,12 +61,12 @@ export default function FeaturedClientWork() {
               <DialogDescription>{description}</DialogDescription>
               {results && (
                 <div className="case-results">
-                  <h3>Launch results</h3>
-                  <p><strong>{results.sales}</strong> {results.context}</p>
+                  <h3>Campaign results</h3>
+                  <p><strong>Over 2× return on ad spend (ROAS)</strong> across the full campaign.</p>
                   <p>{results.retail} Paddock Blade is also listed by <a href={results.listing} target="_blank" rel="noopener noreferrer">Rural King</a>.</p>
                 </div>
               )}
-              <ProjectLinks name={name} website={website} instagram={instagram} youtube={youtube} />
+              <ProjectLinks name={name} website={website} instagram={instagram} facebook={facebook} tiktok={tiktok} youtube={youtube} />
               {interview && (
                 <details className="case-demo">
                   <summary>Watch an interview excerpt</summary>

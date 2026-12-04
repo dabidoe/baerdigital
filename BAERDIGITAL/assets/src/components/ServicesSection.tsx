@@ -3,7 +3,7 @@ const services = [
     id: 'website-content-launch',
     title: 'Launch Campaigns',
     image: '/bremoir-lexington-case.jpg',
-    description: 'Campaign concepts, product demos, paid social creative, and the landing pages that connect them.',
+    description: 'Campaign concepts, product videos, paid social creative and management, and launch landing pages.',
   },
   {
     id: 'website-app-development',
