@@ -149,7 +149,7 @@ export default function SelectedWorkSection() {
                   <img src="/ai-media/dogmaticon-home.jpg" alt="" loading="lazy" />
                   <span className="work-caption">
                     <span className="work-caption-title">Dogmaticon</span>
-                    <span className="work-caption-detail">AI argument analysis experiment</span>
+                    <span className="work-caption-detail">AI-powered argument analysis</span>
                   </span>
                 </a>
               </article>
