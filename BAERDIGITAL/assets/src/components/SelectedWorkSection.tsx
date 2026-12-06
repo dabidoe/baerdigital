@@ -145,13 +145,13 @@ export default function SelectedWorkSection() {
               <AppProject project={characterFoundry} />
               <AppProject project={onRecord} />
               <article className="selected-project" id="dogmaticon">
-                <a className="selected-project-image project-thumbnail" href="/ai#dogmaticon" aria-label="View project: Dogmaticon">
-                  <img src="/ai-media/dogmaticon-home.jpg" alt="" loading="lazy" />
-                  <span className="work-caption">
-                    <span className="work-caption-title">Dogmaticon</span>
-                    <span className="work-caption-detail">AI-powered argument analysis</span>
-                  </span>
-                </a>
+                <ProjectThumbnail
+                  name="Dogmaticon"
+                  caption="AI-powered argument analysis"
+                  image="/ai-media/dogmaticon-interface.jpg"
+                  preview="/previews/dogmaticon-interface.mp4"
+                  href="/ai#dogmaticon"
+                />
               </article>
             </div>
           </section>

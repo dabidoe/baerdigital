@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import type { HTMLAttributes } from 'react';
 import { DialogTrigger } from './ui/dialog';
 
 interface ProjectThumbnailProps {
@@ -8,18 +9,20 @@ interface ProjectThumbnailProps {
   className?: string;
   action?: string;
   preview?: string;
+  href?: string;
 }
 
-export default function ProjectThumbnail({ image, name, caption, className = '', action = 'View project', preview }: ProjectThumbnailProps) {
+export default function ProjectThumbnail({ image, name, caption, className = '', action = 'View project', preview, href }: ProjectThumbnailProps) {
   const descriptionId = useId();
   const button = useRef<HTMLButtonElement>(null);
+  const link = useRef<HTMLAnchorElement>(null);
   const [motionAllowed, setMotionAllowed] = useState(false);
   const [touchVisible, setTouchVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [keyboardFocused, setKeyboardFocused] = useState(false);
 
   useEffect(() => {
-    const element = button.current;
+    const element = link.current ?? button.current;
     if (!preview || !element) return;
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -50,35 +53,39 @@ export default function ProjectThumbnail({ image, name, caption, className = '',
       touch.removeEventListener('change', update);
       connection?.removeEventListener('change', update);
     };
-  }, [preview]);
+  }, [preview, href]);
 
   const active = motionAllowed && (hovered || keyboardFocused || touchVisible);
 
+  const interaction: HTMLAttributes<HTMLElement> = {
+    className: `selected-project-image project-thumbnail ${className}`,
+    'aria-label': `${action}: ${name}`,
+    'aria-describedby': descriptionId,
+    onPointerEnter: preview ? event => setHovered(event.pointerType === 'mouse') : undefined,
+    onPointerLeave: preview ? () => setHovered(false) : undefined,
+    onFocus: preview ? event => setKeyboardFocused(event.currentTarget.matches(':focus-visible')) : undefined,
+    onBlur: preview ? () => setKeyboardFocused(false) : undefined,
+    onClick: preview ? () => {
+      setHovered(false);
+      setKeyboardFocused(false);
+      setTouchVisible(false);
+    } : undefined,
+  };
+  const content = (
+    <>
+      <img src={image} alt="" loading="lazy" />
+      {preview && active && <ThumbnailPreview src={preview} />}
+      <span className="work-caption">
+        <span className="work-caption-title">{name}</span>
+        <span className="work-caption-detail" id={descriptionId}>{caption}</span>
+      </span>
+    </>
+  );
+
+  if (href) return <a ref={link} href={href} {...interaction}>{content}</a>;
   return (
     <DialogTrigger asChild>
-      <button
-        ref={button}
-        type="button"
-        className={`selected-project-image project-thumbnail ${className}`}
-        aria-label={`${action}: ${name}`}
-        aria-describedby={descriptionId}
-        onPointerEnter={preview ? event => setHovered(event.pointerType === 'mouse') : undefined}
-        onPointerLeave={preview ? () => setHovered(false) : undefined}
-        onFocus={preview ? event => setKeyboardFocused(event.currentTarget.matches(':focus-visible')) : undefined}
-        onBlur={preview ? () => setKeyboardFocused(false) : undefined}
-        onClick={preview ? () => {
-          setHovered(false);
-          setKeyboardFocused(false);
-          setTouchVisible(false);
-        } : undefined}
-      >
-        <img src={image} alt="" loading="lazy" />
-        {preview && active && <ThumbnailPreview src={preview} />}
-        <span className="work-caption">
-          <span className="work-caption-title">{name}</span>
-          <span className="work-caption-detail" id={descriptionId}>{caption}</span>
-        </span>
-      </button>
+      <button ref={button} type="button" {...interaction}>{content}</button>
     </DialogTrigger>
   );
 }
