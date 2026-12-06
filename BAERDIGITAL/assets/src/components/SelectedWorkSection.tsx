@@ -52,7 +52,7 @@ const projects: AppProjectDetails[] = [
     caption: 'Sports Apparel Storefront',
     image: '/on-record-project.jpg',
     description: 'We designed the shirts and built an online storefront organized around sports rivalries.',
-    website: 'https://onrecord.davebaereastridge.workers.dev/',
+    website: 'https://onrecord.baerdigital.com/',
   },
   {
     slug: 'character-foundry',
