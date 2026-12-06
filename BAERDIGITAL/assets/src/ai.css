@@ -99,3 +99,11 @@ p:not(.ai-kicker) { color: var(--ai-muted); }
 @media (max-width: 665px) {
   .ai-product-grid { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
 }
+
+.ai-product-dogmaticon { background: #232122; }
+.ai-product-dogmaticon .ai-product-art { opacity: 1; filter: none; transform: none; object-position: center 45%; }
+.ai-product-links { display: flex; flex-wrap: wrap; gap: .5rem 1.15rem; margin-top: .65rem; font-size: .875rem; }
+.ai-product-links a { text-decoration: underline; text-underline-offset: .22em; }
+@media (min-width: 900px) {
+  .ai-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2rem); }
+}

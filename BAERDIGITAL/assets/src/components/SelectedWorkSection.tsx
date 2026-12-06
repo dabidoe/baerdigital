@@ -142,6 +142,15 @@ export default function SelectedWorkSection() {
             <div className="selected-work-grid project-grid">
               <AppProject project={renovAgent} />
               <AppProject project={mythos} />
+              <article className="selected-project" id="dogmaticon">
+                <a className="selected-project-image project-thumbnail" href="/ai#dogmaticon" aria-label="View project: Dogmaticon">
+                  <img src="/ai-media/dogmaticon-home.jpg" alt="" loading="lazy" />
+                  <span className="work-caption">
+                    <span className="work-caption-title">Dogmaticon</span>
+                    <span className="work-caption-detail">Open-source argument analysis</span>
+                  </span>
+                </a>
+              </article>
               <AppProject project={characterFoundry} />
               <AppProject project={onRecord} />
             </div>

@@ -68,7 +68,7 @@ for (const card of cards) {
     }, { once: true });
     video.addEventListener('ended', endPreview, { once: true });
     video.src = src;
-    card.querySelector('.ai-product-logo')?.before(video);
+    card.querySelector('.ai-product-caption')?.before(video);
     void video.play().catch(() => {
       if (preview === video) endPreview();
     });
@@ -89,13 +89,13 @@ for (const card of cards) {
     event.preventDefault();
     endPreview();
     const isMythos = card.dataset.product === 'mythos';
-    const title = isMythos ? 'MythOS reel' : 'RenovAgent demo';
+    const title = card.dataset.title ?? (isMythos ? 'MythOS reel' : 'RenovAgent demo');
     const player = document.createElement('video');
     player.controls = true;
     player.playsInline = true;
     player.preload = 'metadata';
     player.src = card.href;
-    player.poster = isMythos ? '/ai-media/mythos-reel.jpg' : '/ai-media/renovagent-demo-30.jpg';
+    player.poster = card.dataset.poster ?? (isMythos ? '/ai-media/mythos-reel.jpg' : '/ai-media/renovagent-demo-30.jpg');
     player.setAttribute('aria-label', title);
     if (isMythos) {
       const captions = document.createElement('track');
