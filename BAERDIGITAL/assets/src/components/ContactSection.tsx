@@ -6,7 +6,7 @@ import { Label } from './ui/label';
 import { Textarea } from './ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 
-const email = 'contact@baerdigitalstudios.com';
+const email = 'hello@baerdigital.com';
 
 export default function ContactSection() {
   const [draft, setDraft] = useState('');
