@@ -13,7 +13,7 @@ const services = [
   },
   {
     id: 'video-content-production',
-    title: 'Video & AI Production',
+    title: 'Video Production',
     image: '/paddock-blade-case.jpg',
     description: 'Drone cinematography, on-location production, and generative video for product films, campaigns, and interactive work.',
   },

@@ -4,6 +4,13 @@ import { clientWorkDetails } from './clientWorkDetails';
 import { WorkDialog } from './WorkDialog';
 import { DialogContent, DialogDescription, DialogTitle } from './ui/dialog';
 
+const paddockVideos = [
+  { id: 'feu-bok0V1s', title: 'Bill', detail: 'Customer Story' },
+  { id: 'N8zVzfS5NT4', title: 'Matthew', detail: 'Customer Story' },
+  { id: 'fjyzmVHjlI4', title: 'Touch of Magic Stables', detail: 'Horse and Pasture Health' },
+  { id: 'zryezyzBzZA', title: 'Bluemont Animal Sanctuary', detail: 'How to Keep Horse Paddocks Clean' },
+];
+
 type ClientCase = {
   id: string;
   name: string;
@@ -11,8 +18,8 @@ type ClientCase = {
   description: string;
   poster: string;
   preview: string;
-  film: { title: string; src: string };
-  interview?: { title: string; src: string };
+  film?: { title: string; src: string };
+  videos?: typeof paddockVideos;
   website?: string;
   instagram?: string;
   youtube?: string;
@@ -34,14 +41,13 @@ const cases: ClientCase[] = [
   {
     id: 'paddock-blade',
     ...clientWorkDetails.paddock,
-    caption: 'Agricultural Product Launch · U.S. & Canada',
+    caption: 'Product Launch',
     description: 'For Paddock Blade’s U.S. and Canadian launch, we filmed the tow-behind cleaner in use on farms and produced five customer interviews. We also managed a six-figure ad campaign across Instagram, Facebook, and TikTok.',
     results: {
       retail: 'The rollout expanded retail reach to Walmart and Tractor Supply.',
       listing: 'https://www.ruralking.com/paddock-blade-american-made-horse-paddock-cleaner-barn-red-pbred3rtl',
     },
-    film: { title: 'Paddock Blade product demo', src: 'https://www.youtube-nocookie.com/embed/pD4u4mPgwjk' },
-    interview: { title: 'Paddock Blade interview excerpt', src: 'https://player.vimeo.com/video/883016515' },
+    videos: paddockVideos,
     poster: '/paddock-blade-case.jpg',
     preview: '/previews/paddock-blade-tow.mp4',
   },
@@ -50,14 +56,14 @@ const cases: ClientCase[] = [
 export default function FeaturedClientWork() {
   return (
     <>
-      {cases.map(({ id, name, caption, description, film, interview, poster, website, instagram, facebook, tiktok, youtube, results, preview }) => (
+      {cases.map(({ id, name, caption, description, film, videos, poster, website, instagram, facebook, tiktok, youtube, results, preview }) => (
         <article className="selected-project" id={id} key={id}>
           <WorkDialog slug={id} title={name}>
-            <ProjectThumbnail image={poster} name={name} caption={results ? 'Six-figure ad campaign · Over 2× ROAS' : caption} preview={preview} />
+            <ProjectThumbnail image={poster} name={name} caption={caption} preview={preview} />
             <DialogContent className="cinema-film-dialog selected-project-dialog">
               <DialogTitle>{name}</DialogTitle>
               <p className="case-category">{caption}</p>
-              <iframe className="selected-project-player" src={film.src} title={film.title} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+              {film && <iframe className="selected-project-player" src={film.src} title={film.title} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />}
               <DialogDescription>{description}</DialogDescription>
               {results && (
                 <div className="case-results">
@@ -67,11 +73,21 @@ export default function FeaturedClientWork() {
                 </div>
               )}
               <ProjectLinks name={name} website={website} instagram={instagram} facebook={facebook} tiktok={tiktok} youtube={youtube} />
-              {interview && (
-                <details className="case-demo">
-                  <summary>Watch an interview excerpt</summary>
-                  <iframe className="selected-project-player" src={interview.src} title={interview.title} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
-                </details>
+              {videos && (
+                <section className="case-videos" aria-labelledby={`${id}-videos`}>
+                  <h3 id={`${id}-videos`}>Videos</h3>
+                  <ul className="case-video-grid">
+                    {videos.map(video => (
+                      <li key={video.id}>
+                        <a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer">
+                          <img src={`/paddock-blade/${video.id}.jpg`} alt="" width="640" height="360" loading="lazy" decoding="async" />
+                          <span className="case-video-title">{video.title}</span>
+                          <span className="case-video-detail">{video.detail}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               )}
             </DialogContent>
           </WorkDialog>

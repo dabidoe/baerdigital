@@ -367,7 +367,17 @@ section[id] { scroll-margin-top: 64px; }
 .case-results strong { color: #a8e6e6; }
 .case-results a { text-decoration: underline; text-underline-offset: .2em; }
 .cinema-film-dialog .case-category { color: #a8e6e6; font-weight: 700; }
-.case-demo summary { cursor: pointer; padding-block: 12px; }
+/* Portfolio video links: no player requests until a visitor chooses a video. */
+.case-videos h3 { margin-bottom: 10px; color: #f4f7f8; font-size: 15px; }
+.case-video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.case-video-grid a { display: grid; gap: 3px; border-radius: 6px; text-decoration: none; }
+.case-video-grid img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border: 1px solid #ffffff24; border-radius: 6px; }
+.case-video-grid a:is(:hover, :focus-visible) img { border-color: var(--cinema-cyan); }
+.case-video-title { margin-top: 4px; color: #f4f7f8; font-size: 14px; }
+.case-video-detail { color: #9fb0b9; font-size: 13px; }
+@media (max-width: 480px) {
+  .case-video-grid { grid-template-columns: minmax(0, 1fr); }
+}
 
 .service-row > p { margin: 0; color: #d5e1e9; font-size: 15px; line-height: 1.6; }
 .lean-contact { padding-block: clamp(60px, 10vw, 140px); }
